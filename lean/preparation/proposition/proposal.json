@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "integers $1\\le a_1<\\cdots<a_j=m$",
+      "id": "representation-indices",
+      "lean_fragment": "∃ a : Fin j → ℕ,\n        StrictMono a ∧\n        (∀ i : Fin j, 1 ≤ a i) ∧\n        (∀ i : Fin j, i.val + 1 = j → a i = m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\prod_{i=1}^{j} a_i! = y^2$ for some nonnegative integer $y$",
+      "id": "square-product",
+      "lean_fragment": "(∃ y : ℕ, (Finset.univ.prod (fun i : Fin j => (a i).factorial)) = y ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F(m)$ be the least length of any such representation, with $F(m)=\\infty$ if none exists. Write $\\mathcal{D}_k=\\{m\\in\\mathbb{Z}:m\\ge 2,\\ F(m)=k\\}$.",
+      "id": "minimum-six",
+      "lean_fragment": "let needsExactly (k m : ℕ) : Prop :=\n    2 ≤ m ∧ hasRep m k ∧\n      ∀ j : ℕ, 2 ≤ j → j < k → ¬ hasRep m j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real $X\\ge 1$, put $D_k(X)=\\#(\\mathcal{D}_k\\cap[1,X])$. This counts the positive integer endpoints up to and including $\\lfloor X\\rfloor$.",
+      "id": "inclusive-prefix",
+      "lean_fragment": "let count (k n : ℕ) : ℕ :=\n    ((Finset.Icc 1 n).filter (needsExactly k)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\lim_{X\\to+\\infty} D_{6}(X)/X=L$",
+      "id": "density-denominator",
+      "lean_fragment": "(fun n : ℕ => (count 6 n : ℝ) / (n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a real number $L$ such that $\\lim_{X\\to+\\infty} D_{6}(X)/X=L$?",
+      "id": "natural-density-limit",
+      "lean_fragment": "∃ L : ℝ,\n    Filter.Tendsto (fun n : ℕ => (count 6 n : ℝ) / (n : ℝ))\n      Filter.atTop (nhds L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4a59dd7c814d709ba4b8900876f26c35f4b21095",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states the six-factor existence question through the full sequence of integer prefix counts and the exact minimum-length representation predicate.",
+      "credit": "Fedir Yudin asks the density question in Question 8.1 of arXiv:2610.01899v1. Paul Erdős and Ronald L. Graham formulated the linear lower bound, which Yudin and, independently, Jonathan S. Hartley and Matthew A. Olson proved.",
+      "motivation": "Positive lower density shows that endpoints requiring six factorials occur in linear order. A natural density would give a single limiting proportion for their entire class.",
+      "statement": "Does there exist a real number $L$ such that $\\lim_{X\\to+\\infty} D_{6}(X)/X=L$?",
+      "title": "Yudin’s question on the existence of a natural density for endpoints requiring exactly six factorials"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题用最少表示项数恰为六的判据和完整的整数前缀计数序列，表述六项自然密度存在性。",
+      "credit": "费迪尔·尤金在 arXiv:2610.01899v1 的问题 8.1 提出密度问题。埃尔德什与格雷厄姆提出六项线性下界，尤金与哈特利、奥尔森分别证明了该下界。",
+      "motivation": "正下密度说明恰需六个阶乘的端点计数有线性增长阶。若自然密度存在，就能为整个端点类确定一个极限比例。",
+      "statement": "是否存在实数 $L$，使得 $\\lim_{X\\to+\\infty} D_{6}(X)/X=L$？",
+      "title": "尤金关于恰需六个阶乘的端点是否有自然密度的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-004314-26C1-YudinMinimumSixFactorialsNaturalDensityExists",
+  "review_scope": {
+    "boundary_cases": "零和一不计为合法端点。闭区间包含符合条件的末端，序列在零处的取值对 atTop 无影响。无表示与存在更短表示各由最小项数谓词排除。",
+    "correspondence": {
+      "conclusion": "冻结目标在所有自然数截点上断言归一化六项计数存在一个实数极限，符合冻结稿的实数截点极限。",
+      "correspondence": "对 X ≥ 1 取 n = ⌊X⌋。D₆(X) = D₆(n) 且 0 ≤ D₆(n) ≤ n，故两个归一化的绝对差至多 1/X。整数限制和此误差估计给出双向蕴含。",
+      "definitions": "Yudin §1 首段定义最少项数、端点类和闭区间前缀计数。冻结稿第 13、35 行与 Lean 第 6–17 行逐项对应。",
+      "hypotheses": "端点是至少为二的整数。合法表示至少两项，指标为严格递增的正整数列，最大指标为端点，阶乘乘积为整数的平方。",
+      "reviewer": "site-review-VVXye7Fjk2cNmFGhLgkgYDBd2q21Fcr6-SPDpP5gb4U",
+      "scope": "本结果覆盖问题 8.1 第一句的六项子问。另一组子问分别是四项与五项极限存在性，以及第二句所问的极限值表达。",
+      "source_statement": "arXiv:2610.01899v1 的 Question 8.1 第一句明确列出 k = 4、5、6。冻结稿第 5、31 行固定其中 k = 6 的极限存在性。"
+    },
+    "dependencies": "按冻结 Lean 文本静态核对 Mathlib 的有限集、乘积、实数与滤子表达。书面等价依赖取整误差估计。",
+    "domains": "自然数编码端点、项数、正阶乘指标和非负平方根。归一化和极限都在实数中求值。",
+    "nonvacuity": "定理 1.2 证明六项类有正下密度。六项表示需同时满足存在性与所有短表示的排除，极限存在性仍是关于全前缀序列的实质断言。",
+    "preparer": "site-publication-4a59dd7c814d709ba4b8900876f26c35f4b21095",
+    "reviewer": "site-review-VVXye7Fjk2cNmFGhLgkgYDBd2q21Fcr6-SPDpP5gb4U",
+    "source_sha256": "1c92a732d481bc030b2a221b27da94e96e794053444fe78e851cfd666ffb907f",
+    "target_digest": "ac812ac8d489015496ebe27597f9484a86358213145ede60fbe56607b80a9e41"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fedir Yudin"
+    ],
+    "locator": "Question 8.1, first sentence, the case of six factors.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham asked for a linear lower bound. Hartley and Olson, and Yudin, give proofs of positive lower density. Yudin’s Question 8.1 asks whether the full density exists.",
+    "revision": "4a59dd7c814d709ba4b8900876f26c35f4b21095",
+    "sha256": "1c92a732d481bc030b2a221b27da94e96e794053444fe78e851cfd666ffb907f"
+  },
+  "source_digest": "1c92a732d481bc030b2a221b27da94e96e794053444fe78e851cfd666ffb907f",
+  "sources": {
+    "README.md": {
+      "sha256": "1c92a732d481bc030b2a221b27da94e96e794053444fe78e851cfd666ffb907f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nby\n  classical\n  let hasRep (m j : ℕ) : Prop :=\n    2 ≤ j ∧\n      ∃ a : Fin j → ℕ,\n        StrictMono a ∧\n        (∀ i : Fin j, 1 ≤ a i) ∧\n        (∀ i : Fin j, i.val + 1 = j → a i = m) ∧\n        (∃ y : ℕ, (Finset.univ.prod (fun i : Fin j => (a i).factorial)) = y ^ 2)\n  let needsExactly (k m : ℕ) : Prop :=\n    2 ≤ m ∧ hasRep m k ∧\n      ∀ j : ℕ, 2 ≤ j → j < k → ¬ hasRep m j\n  let count (k n : ℕ) : ℕ :=\n    ((Finset.Icc 1 n).filter (needsExactly k)).card\n  exact ∃ L : ℝ,\n    Filter.Tendsto (fun n : ℕ => (count 6 n : ℝ) / (n : ℝ))\n      Filter.atTop (nhds L)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "ac812ac8d489015496ebe27597f9484a86358213145ede60fbe56607b80a9e41"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "合法表示的 j 至少为 2，最后位置存在且唯一。1 可以出现，0 被逐项下界排除。",
+      "clause": "representation-indices",
+      "conclusion": "最后位置的值是 m。严格递增使每项互异，也保证 m 是最大的阶乘指标。",
+      "definitions": "StrictMono 表示按位置严格递增，最后一个位置以 i.val + 1 = j 刻画。",
+      "dependencies": "使用自然数次序及 Fin 的位置顺序。此条对应封存稿第 13、35 行与 Lean 第 8–11 行。",
+      "hypotheses": "原文要求每个阶乘指标都是正整数。自然数类型加逐项 1 ≤ a i 恰好表达这一条件。",
+      "nonvacuity": "任意满足原文的整数列可按零基位置列入 Fin j。反向读取这 j 个位置得到原文指标列。",
+      "quantifiers": "对每个给定端点 m 和项数 j，存在一个以 Fin j 为定义域的自然数指标列。",
+      "scope_and_credit": "Yudin §1 首段明定正整数递增指标和最大端点。1976 年原刊第 341 页以集合的最大元表达相同约束。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数平方根允许写成零，但正阶乘的乘积排除了零见证。指标为一时阶乘值仍为一。",
+      "clause": "square-product",
+      "conclusion": "平方等式在自然数中与原文的整数完全平方条件互相蕴含。自然数平方根本身也是整数平方根。",
+      "definitions": "Finset.univ 的乘积覆盖 Fin j 的每个位置，每个因子取对应自然数指标的阶乘。",
+      "dependencies": "依赖 Mathlib 的 Nat.factorial、有限乘积和自然数乘方。封存稿第 13、35 行对应 Lean 第 12 行。",
+      "hypotheses": "阶乘指标受逐项正性约束，乘积为正。整数平方根可取绝对值化为自然数平方根。",
+      "nonvacuity": "每个合法有限列都产生一个定义良好的正整数乘积。能否表示取决于平方等式是否有见证。",
+      "quantifiers": "每个候选指标列都需存在一个自然数平方根 y，该根可随指标列改变。",
+      "scope_and_credit": "Yudin §1 首段把方框定义为整数平方。两语冻结稿取非负平方根，沿用同一完全平方判据。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无表示时存在性条件失败。有短表示且也有六项表示时，对短表示的否定失败。",
+      "clause": "minimum-six",
+      "conclusion": "六项存在且所有合法短表示被排除，当且仅当 F(m) = 6，也就是 m 属于六项最小端点类。",
+      "definitions": "hasRep 仅允许至少两项。needsExactly 直接表达最小合法项数，省去了对无解端点另设无穷值。",
+      "dependencies": "依赖 Lean 第 6–12 行的 hasRep。封存稿第 13、35 行对应 Lean 第 13–15 行，六项在第 19 行代入。",
+      "hypotheses": "端点须满足 2 ≤ m。代入 k = 6 时，需排除的项数恰为 2、3、4、5。",
+      "nonvacuity": "端点计数由明确的阶乘等式决定。原文定理 1.2 的六项情形还给出有正下密度的端点族。",
+      "quantifiers": "对每个 m，先要求存在 k 项表示，再对每个满足 2 ≤ j < k 的自然数 j 排除 j 项表示。",
+      "scope_and_credit": "Yudin §1 定义精确最小项数，§7.3 排除较短表示。Hartley–Olson 的固定 LiteratureReduction 第 49 行也核对最小类。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在自然数 n = 0 时区间为空。n = 1 时唯一候选端点不满足 2 ≤ m。端点 m = n 满足条件时计入。",
+      "clause": "inclusive-prefix",
+      "conclusion": "count 6 n 与原文在整数 n 的 D₆(n) 相等，每个合格端点贡献一次计数。",
+      "definitions": "Finset.Icc 给出包含两端的有限区间，filter 检查端点是否恰需 k 项，card 统计端点数。",
+      "dependencies": "依赖 needsExactly、Finset.Icc、filter 和 card。封存稿第 13、35 行对应 Lean 第 16–17 行。",
+      "hypotheses": "端点和整数前缀都用自然数表示。实数前缀 X 对同一整数集合等价于取整后使用闭区间。",
+      "nonvacuity": "对每个 n，计数介于零与 n 之间。即使同一个端点有多个合法六项表示，有限集也只包含它一次。",
+      "quantifiers": "对每个自然数前缀 n，取满足 1 ≤ m ≤ n 且属于给定最小项数类的所有端点 m。",
+      "scope_and_credit": "Yudin §1 首段以交集基数定义 Dₖ(X)。原刊第 342 页也把 S(n) 定义为前缀内集合元素数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 序列在 n = 0 处使用实数除法的总定义。atTop 只由充分大的截点决定。",
+      "clause": "density-denominator",
+      "conclusion": "整数处的商逐点等于原文。一般实数处两种归一化的差至多 (X − n)/X ≤ 1/X。",
+      "definitions": "分子是六项端点的闭区间基数，分母是同一前缀的截点。Lean 先把分子和分母转成实数。",
+      "dependencies": "需要前缀计数的一致性及自然数到实数的转换。封存稿第 5、31 行对应 Lean 第 19 行。",
+      "hypotheses": "设 n = ⌊X⌋。当 X ≥ 1 时有 1 ≤ n ≤ X < n + 1，并且实数前缀计数等于整数前缀计数。",
+      "nonvacuity": "对每个 n ≥ 1，计数至多为 n，因此归一化数列在闭区间零与一之间。该界也控制取整误差。",
+      "quantifiers": "整数序列在每一个自然数前缀处取一个实数值。比较实数公式时取任意 X ≥ 1。",
+      "scope_and_credit": "分母 X 来自 Yudin Question 8.1 第一句。自然数截点与实数截点的取整估计用于本次静态等价核对。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "前缀零与任何有限多个早期截点都不影响 atTop。子问仅要求存在极限，未指定 L 的具体值。",
+      "clause": "natural-density-limit",
+      "conclusion": "反向把实数收敛限制在正整数截点便得 Lean 所写的同一极限。命题及其否定均与所选子问等价。",
+      "definitions": "Filter.Tendsto 从自然数的 atTop 到实数的 nhds L，表示整个整数序列收敛到 L。",
+      "dependencies": "依赖实数邻域、自然数 atTop 以及两个前缀口径之间的误差趋零。封存稿第 5、31 行对应 Lean 第 18–20 行。",
+      "hypotheses": "对实数前缀，取整截点也趋于无穷。整数收敛配合至多 1/X 的误差，即可推出实数收敛。",
+      "nonvacuity": "定理 1.2 给出正下密度。若极限存在即为正，而是否收敛仍取决于整个归一化计数序列。",
+      "quantifiers": "存在一个实数 L，使全部充分大的前缀所对应的比例趋于该值。六项参数固定。",
+      "scope_and_credit": "问题 8.1 第一句逐项问 k = 4、5、6。本题复现 k = 6 的存在性，第二句询问欧拉乘积或收敛级数表达。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fa2c9b998e7c886f8db5fd925020c04bd59b3634209ebb301322224572159681",
+  "repository": "lean4human/L4H-20261215-004314-26C1-YudinMinimumSixFactorialsNaturalDensityExists",
+  "reviewer_operation": "site-review-VVXye7Fjk2cNmFGhLgkgYDBd2q21Fcr6-SPDpP5gb4U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定原文 §1 首段与 Question 8.1 第一句确定了 k = 6 子问的对象及结论。冻结稿第 5、13、31、35 行和 Target.lean 第 6–20 行涵盖合法表示、精确最小项数、端点计数和实数极限。整数与实数截点经取整估计双向等价，因此证明或否证冻结命题均足以回答这一子问。",
+  "source_digest": "1c92a732d481bc030b2a221b27da94e96e794053444fe78e851cfd666ffb907f",
+  "target_id": "proposition"
+}
