@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-004314-26C1-YudinMinimumSixFactorialsNaturalDensityExists",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ac812ac8d489015496ebe27597f9484a86358213145ede60fbe56607b80a9e41",
+      "source": {
+        "revision": "4d2e5f4c0b8396d835f8736b0f684751f60dac8a",
+        "path": "README.md",
+        "sha256": "c090e7dc00903564e9efb3385044e209e4cd2d6303e1fd95916d09e141e67ce5",
+        "authors": [
+          "Fedir Yudin"
+        ],
+        "locator": "Question 8.1, first sentence, the case of six factors.",
+        "prior_credit": "Erdős and Graham asked for a linear lower bound. Hartley and Olson, and Yudin, give proofs of positive lower density. Yudin’s Question 8.1 asks whether the full density exists."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a real number $L$ such that $\\lim_{X\\to+\\infty} D_{6}(X)/X=L$?",
+          "title": "Yudin’s question on the existence of a natural density for endpoints requiring exactly six factorials",
+          "value": "An existence theorem would give a limiting proportion of endpoints requiring the full six factorials. This would strengthen the affirmative answer to Erdős and Graham’s question about a linear lower bound."
+        },
+        "zh": {
+          "statement": "是否存在实数 $L$，使得 $\\lim_{X\\to+\\infty} D_{6}(X)/X=L$？",
+          "title": "尤金关于恰需六个阶乘的端点是否有自然密度的问题",
+          "value": "极限存在意味着恰需六个阶乘的端点所占比例收敛。这会加强对埃尔德什和格雷厄姆所问线性下界的肯定答案。"
+        }
+      }
+    }
+  }
 }
