@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ac812ac8d489015496ebe27597f9484a86358213145ede60fbe56607b80a9e41",
-      "source": {
-        "revision": "4a59dd7c814d709ba4b8900876f26c35f4b21095",
-        "path": "README.md",
-        "sha256": "1c92a732d481bc030b2a221b27da94e96e794053444fe78e851cfd666ffb907f",
-        "authors": [
-          "Fedir Yudin"
-        ],
-        "locator": "Question 8.1, first sentence, the case of six factors.",
-        "prior_credit": "Erdős and Graham asked for a linear lower bound. Hartley and Olson, and Yudin, give proofs of positive lower density. Yudin’s Question 8.1 asks whether the full density exists."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a real number $L$ such that $\\lim_{X\\to+\\infty} D_{6}(X)/X=L$?",
@@ -35,7 +23,43 @@
           "title": "尤金关于恰需六个阶乘的端点是否有自然密度的问题",
           "value": "极限存在意味着恰需六个阶乘的端点所占比例收敛。这会加强对埃尔德什和格雷厄姆所问线性下界的肯定答案。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零和一不计为合法端点。闭区间包含符合条件的末端，序列在零处的取值对 atTop 无影响。无表示与存在更短表示各由最小项数谓词排除。",
+        "correspondence": {
+          "conclusion": "冻结目标在所有自然数截点上断言归一化六项计数存在一个实数极限，符合冻结稿的实数截点极限。",
+          "correspondence": "对 X ≥ 1 取 n = ⌊X⌋。D₆(X) = D₆(n) 且 0 ≤ D₆(n) ≤ n，故两个归一化的绝对差至多 1/X。整数限制和此误差估计给出双向蕴含。",
+          "definitions": "Yudin §1 首段定义最少项数、端点类和闭区间前缀计数。冻结稿第 13、35 行与 Lean 第 6–17 行逐项对应。",
+          "hypotheses": "端点是至少为二的整数。合法表示至少两项，指标为严格递增的正整数列，最大指标为端点，阶乘乘积为整数的平方。",
+          "reviewer": "site-review-VVXye7Fjk2cNmFGhLgkgYDBd2q21Fcr6-SPDpP5gb4U",
+          "scope": "本结果覆盖问题 8.1 第一句的六项子问。另一组子问分别是四项与五项极限存在性，以及第二句所问的极限值表达。",
+          "source_statement": "arXiv:2610.01899v1 的 Question 8.1 第一句明确列出 k = 4、5、6。冻结稿第 5、31 行固定其中 k = 6 的极限存在性。"
+        },
+        "dependencies": "按冻结 Lean 文本静态核对 Mathlib 的有限集、乘积、实数与滤子表达。书面等价依赖取整误差估计。",
+        "domains": "自然数编码端点、项数、正阶乘指标和非负平方根。归一化和极限都在实数中求值。",
+        "evidence": {
+          "audit_sha256": "9d28db55d9f2cee407068e88efa3d46dedc7bd43ba4a9edeeec6e52fc438fe4b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fa2c9b998e7c886f8db5fd925020c04bd59b3634209ebb301322224572159681"
+        },
+        "nonvacuity": "定理 1.2 证明六项类有正下密度。六项表示需同时满足存在性与所有短表示的排除，极限存在性仍是关于全前缀序列的实质断言。",
+        "preparer": "site-publication-4a59dd7c814d709ba4b8900876f26c35f4b21095",
+        "reviewer": "site-review-VVXye7Fjk2cNmFGhLgkgYDBd2q21Fcr6-SPDpP5gb4U",
+        "source_sha256": "1c92a732d481bc030b2a221b27da94e96e794053444fe78e851cfd666ffb907f",
+        "target_digest": "ac812ac8d489015496ebe27597f9484a86358213145ede60fbe56607b80a9e41"
+      },
+      "source": {
+        "authors": [
+          "Fedir Yudin"
+        ],
+        "locator": "Question 8.1, first sentence, the case of six factors.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham asked for a linear lower bound. Hartley and Olson, and Yudin, give proofs of positive lower density. Yudin’s Question 8.1 asks whether the full density exists.",
+        "revision": "4a59dd7c814d709ba4b8900876f26c35f4b21095",
+        "sha256": "1c92a732d481bc030b2a221b27da94e96e794053444fe78e851cfd666ffb907f"
+      },
+      "state": "ready",
+      "target_digest": "ac812ac8d489015496ebe27597f9484a86358213145ede60fbe56607b80a9e41"
     }
   }
 }
